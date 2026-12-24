@@ -30,24 +30,23 @@ struct MyMultimap {
 
     int _insert(int v, int key, string value) {
         if(v == -1) return _new_node(key, value);
-        else if (nodes[v].key < key) nodes[v].left = _insert(nodes[v].left, , key, value);
-        else if (nodes[v].key > key) nodes[v].right = _insert(nodes[v].right, key, value);
-        else if (nodes[v].id < next_id) nodes[v].left = _insert(nodes[v].left, key , value);
-        else if (nodes[v].id > next_id) nodes[v].right = _insert(nodes[v].right, key , value);
+        else if (nodes[v].key < key) nodes[v].right = _insert(nodes[v].right, key, value);
+        else if (nodes[v].key > key) nodes[v].left = _insert(nodes[v].left, key, value);
+        else nodes[v].right = _insert(nodes[v].right, key , value);
         return v;
     }
 
-    [int , int] equal_range(int key) {
+    pair<int, int> equal_range(int key) {
         int l = lower_bound(key);
         int r = upper_bound(key);
-        return [l, r];
+        return {l, r};
     }
 
     int lower_bound(int key) {
         int v = root;
         int ans = -1;
         while(v != -1) {
-            if(nodes[v].key <= key) {
+            if(nodes[v].key >= key) {
                 ans = v;
                 v = nodes[v].left;
             } else {
@@ -61,13 +60,13 @@ struct MyMultimap {
         int v = root;
         int ans = -1;
         while(v != -1) {
-            if(nodes[v].key < key) {
+            if(nodes[v].key > key) {
                 ans = v;
                 v = nodes[v].left;
             } else {
                 v = nodes[v].right;
             }
         }
+        return ans;
     }
-
-}
+};
