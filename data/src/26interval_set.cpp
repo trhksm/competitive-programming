@@ -43,7 +43,7 @@ struct MyIntervalSet {
                 it = p;
             }
         }
-        // L<rの限り続ける(rを増やす) L==rは重なりないため候補にならない
+        // L<rの限り続ける(rを増やす) L==rは重なりないため削除候補にならない
         while(it != seg.end() && it->first < r) {
             long long L = it->first;
             long long R = it->second;
